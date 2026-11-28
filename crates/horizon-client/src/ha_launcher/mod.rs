@@ -289,8 +289,17 @@ pub fn start(private: &Path, home: &Path) -> Start {
     if open {
         acknowledge_play(private);
     }
-    let config = catalog::Config::load(home);
+    let mut config = catalog::Config::load(home);
     display::migrate_preferences(&config, home);
+    // Once the official game files are installed, opening the app icon should enter the
+    // selected game profile directly. The in-game Launcher button still writes OPEN and
+    // remains the explicit way to return to the launcher.
+    if client::official_install::ready(home) && !config.open_directly {
+        config.open_directly = true;
+        if let Err(error) = config.save(home) {
+            log::warn!("Launcher: could not enable direct game startup: {error}");
+        }
+    }
     if !open
         && (play || config.open_directly || config.onboarding == catalog::OnboardingState::Chosen)
     {
