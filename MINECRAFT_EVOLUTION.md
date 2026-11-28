@@ -55,4 +55,6 @@ GitHub Actions has not reported any workflow runs for this branch yet. If this i
 - [x] Dedicated `minecraft-evolution` branch created from `starling`.
 - [x] Android APK workflow configured to run on pushes to this branch.
 - [ ] First Evolution-branch Android build completed and artifact inspected.
+
+The repository owner enabled GitHub Actions on 2026-11-28. A fresh commit on this branch is being used to trigger the initial arm64 preview build.
 - [ ] Baseline installed and tested on a physical Android device.
