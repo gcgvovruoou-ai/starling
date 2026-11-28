@@ -43,6 +43,12 @@ Minecraft Evolution is an Android-first, single-player project derived from Star
 - Keep the vanilla creative experience available unchanged.
 - Introduce survival expansion only after the creative baseline is stable.
 
+## Build setup
+
+The first CI pass targets `arm64-v8a` only, matching the primary Android phone target. Other ABIs are deferred until the first arm64 APK is installed and verified.
+
+GitHub Actions has not reported any workflow runs for this branch yet. If this is a fork with Actions disabled by GitHub, enable Actions in the repository's **Actions** tab; the next push to `minecraft-evolution` will start the build.
+
 ## Current status
 
 - [x] Fork created under the user's GitHub account.
